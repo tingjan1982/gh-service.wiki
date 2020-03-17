@@ -32,3 +32,8 @@ Install kubectl
 
 `docker exec -it gcloud-geekhub gcloud components install kubectl`
 
+
+Encrypt files using Travis (reference: https://docs.travis-ci.com/user/encrypting-files/)
+
+`travis encrypt-file <file to encrypt> --add`
+
