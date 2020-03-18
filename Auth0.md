@@ -21,3 +21,7 @@ https://auth0.com/docs/quickstart/backend/java-spring-security5
 ## Check JWT Token
 
 https://jwt.io/
+
+## Custom Claims
+
+https://auth0.com/docs/tokens/concepts/jwt-claims
