@@ -18,11 +18,11 @@ Start the cloud sdk container that keeps contextual information on your account
 
 Set project
 
-`docker exec -it gcloud-geekhub gcloud config project gothic-dreamer-271402`
+`docker exec -it gcloud-geekhub gcloud config set project gothic-dreamer-271402`
 
 Set zone
 
-`docker exec -it gcloud-geekhub gcloud config compute/zone asia-east1-b`
+`docker exec -it gcloud-geekhub gcloud config set compute/zone asia-east1-b`
 
 Create Service Account Key
 
