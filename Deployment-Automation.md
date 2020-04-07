@@ -4,9 +4,13 @@ Pull latest cloud sdk docker image
 
 `docker pull google/cloud-sdk:alpine`
 
-Login
+Login with Google Account
 
 `docker run -it --name gcloud-geekhub google/cloud-sdk:alpine gcloud auth login`
+
+Login with Service Account
+
+`sudo docker run -it --name gh-cloud -v /Users/jlin/IdeaProjects/gh-service:/source google/cloud-sdk:alpine gcloud auth activate-service-account gh-travis-ci-service-account@gothic-dreamer-271402.iam.gserviceaccount.com --key-file /source/gothic-dreamer-271402-bfe27e1015cc.json`
 
 Start the cloud sdk container that keeps contextual information on your account
 
