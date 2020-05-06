@@ -9,7 +9,7 @@ https://cloud.google.com/kubernetes-engine/docs/how-to/load-balance-ingress#usin
 
 Configure Https on Ingress
 
-https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d
+**https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d**
 https://cloud.google.com/kubernetes-engine/docs/concepts/ingress-xlb#setting_up_https_tls_between_client_and_load_balancer
 
 
