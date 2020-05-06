@@ -1,8 +1,8 @@
-Create a NodePort Service
+## Create a NodePort Service
 
 `kubectl expose deployment gh-service --name gh-service-nodeport --type NodePort --port 80 --target-port 8080`
 
-Configure Https on Ingress
+## Create Secret
 
 Install certbot
 
@@ -11,8 +11,6 @@ Install certbot
 Create SSL Certificate
 
 `certbot -d api.geekhub.tw --work-dir . --manual --logs-dir . --config-dir . --preferred-challenges dns certonly`
-
-Create Secret
 
 cat privkey.pem | base64
 cat fullchain.pem | base64
@@ -34,10 +32,11 @@ type: kubernetes.io/tls
 ```
 
 **https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d**
+
 https://cloud.google.com/kubernetes-engine/docs/concepts/ingress-xlb#setting_up_https_tls_between_client_and_load_balancer
 
 
-Create an Ingress Service
+Create a HTTPS Ingress Service
 
 Run kubectl apply command on the following file content to create Ingress service.
 
