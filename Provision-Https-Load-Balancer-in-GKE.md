@@ -19,7 +19,7 @@ cat fullchain.pem | base64
 
 Run kubectl apply command on the following content:
 
-`kubectl apply -f <filename>
+`kubectl apply -f \<filename\>
 
 ```
 apiVersion: v1
@@ -41,7 +41,7 @@ Create an Ingress Service
 
 Run kubectl apply command on the following file content to create Ingress service.
 
-`kubectl apply -f <filename>
+`kubectl apply -f \<filename\>
 
 ```
 apiVersion: networking.k8s.io/v1beta1
