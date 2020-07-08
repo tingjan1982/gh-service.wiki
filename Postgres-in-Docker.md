@@ -6,7 +6,7 @@ Pull the alpine vesion of the Postgres Docker image:
 
 Run the Postgres container with some configuration parameters:
 
-`sudo docker run --name gh-service-postgres -e POSTGRES_PASSWORD=%90nw3Uhw -e POSTGRES_DB=gh-service -p 5432:5432 -d postgres:alpine`
+`sudo docker run --name gh-service-postgres -e POSTGRES_PASSWORD=1qaz2wsx-e POSTGRES_DB=gh-service -p 5432:5432 -d postgres:alpine`
 
 Verify the database connection by launching a psql client:
 
