@@ -40,3 +40,59 @@ aws ssm put-parameter --name /production/gh-service/dbhost --type "SecureString"
 aws ssm put-parameter --name /production/gh-service/dbuser --type "SecureString" --value "dbadmin" 
 aws ssm put-parameter --name /production/gh-service/dbpassword --type "SecureString" --value "%90nw3Uhw" 
 ```
+
+### Build and Verify Docker Container
+
+* Provision the Docker image
+
+Go to Project root directory and execute the following commands:
+```
+
+cp ~/.aws/credentials credentials (this coipes the Aws credentials file to current project directory for late use)
+
+./gradlew docker 
+
+Or to build image manually:
+
+sudo docker build -t joelin/gh-service:latest --build-arg CREDENTIAL_FILE=credentials .  
+```
+* Verify the service container
+
+`sudo docker run --rm -e profile=stagingjoelin/gh-service`
+
+You should see the service launch with the staging profile and start successfully. 
+
+### Provision the Docker Container with Amazon ECS
+
+* Create a IAM role and assign to ECS task in order to access the parameters previously configured in Parameter Store.
+The required permission on the role is AmazonSSMReadOnlyAccess.
+
+* Create ECS. This involves creating the following components:
+    * Task Definition
+        * assign the created IAM role to ECS task definition.
+        * assign a profile in the container definition section. 
+    * Cluster
+    * Service
+    
+After completing the steps above, you should have an active gh-service running on Amazon ECS.
+
+### Reference 
+
+Aws Parameter Store:
+https://medium.com/@tdi/ssm-parameter-store-for-keeping-secrets-in-a-structured-way-53a25d48166a
+https://www.whaletech.co/2017/08/01/Secure-Credentials-for-ECS-Tasks.html
+https://aws.amazon.com/blogs/compute/managing-secrets-for-amazon-ecs-applications-using-parameter-store-and-iam-roles-for-tasks/
+utility to store parameters as environment variables - https://github.com/Droplr/aws-env
+
+## Reference
+
+## SSH to EC2 Instance
+
+Amazon ECS provisions the Docker containers in EC2. To login to EC2 instance, you need to create key pair and select
+it during ECS configuration. You should then be able to download the .pem file necessary to SSH into the EC2 instance.
+Remember to change the pem file mode to 600, and expose port 22 in the EC2 configuration.
+
+`ssh -i <pem> ec2-user@<ip>`
+
+
+
