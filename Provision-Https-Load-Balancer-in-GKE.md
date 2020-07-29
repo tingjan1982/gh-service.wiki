@@ -31,7 +31,7 @@ data:
 type: kubernetes.io/tls
 ```
 
-**https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d**
+https://estl.tech/configuring-https-to-a-web-service-on-google-kubernetes-engine-2d71849520d
 
 https://cloud.google.com/kubernetes-engine/docs/concepts/ingress-xlb#setting_up_https_tls_between_client_and_load_balancer
 
@@ -56,6 +56,7 @@ spec:
 ```
 
 https://cloud.google.com/kubernetes-engine/docs/tutorials/http-balancer
+
 https://cloud.google.com/kubernetes-engine/docs/how-to/load-balance-ingress#using-gcloud-config
 
 ## Resources
