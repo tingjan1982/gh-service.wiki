@@ -59,6 +59,24 @@ https://cloud.google.com/kubernetes-engine/docs/tutorials/http-balancer
 
 https://cloud.google.com/kubernetes-engine/docs/how-to/load-balance-ingress#using-gcloud-config
 
+## Renew Certbot Certificate
+
+`certbot certonly -d api.geekhub.tw --config-dir . --work-dir . --logs-dir . --manual --preferred-challenge dns`
+
+Delete existing secret
+
+`kubectl delete secret gh-secret-tls`
+
+Create secret again
+
+`kubectl apply -f gh-secret.yml`
+
+Update Ingress
+
+`kubectl delete ingress gh-ingress`
+
+`kubectl apply -f gh-ingress.yml`
+
 ## Resources
 
 Difference between Various GKE Services
