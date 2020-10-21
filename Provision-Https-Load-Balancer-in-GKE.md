@@ -13,6 +13,7 @@ Create SSL Certificate
 `certbot -d api.geekhub.tw --work-dir . --manual --logs-dir . --config-dir . --preferred-challenges dns certonly`
 
 cat privkey.pem | base64
+
 cat fullchain.pem | base64
 
 Run kubectl apply command on the following content:
